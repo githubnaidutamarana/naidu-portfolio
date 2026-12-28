@@ -1,0 +1,79 @@
+<section class="hero" id="home">
+  <div class="hero__backdrop" aria-hidden="true">
+    <span class="hero__blob hero__blob--one"></span>
+    <span class="hero__blob hero__blob--two"></span>
+  </div>
+
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="hero__kicker" appReveal>
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Currently at {{ profile.company }} · {{ profile.location }}
+      </p>
+
+      <!-- Trailing spaces inside the spans keep the words apart in the page text (Angular drops whitespace-only nodes). -->
+      <h1 class="hero__title" [appReveal]="60">
+        <span class="hero__hi">Hi, I'm </span>
+        <span class="hero__name">{{ profile.name }}</span>
+      </h1>
+
+      <p class="hero__role" [appReveal]="100">
+        <span class="hero__role-title">{{ profile.role }} </span>
+        <span class="hero__role-line">building <span class="sr-only">{{ phrase }}</span><span class="hero__typed" aria-hidden="true">{{ typed() }}</span></span>
+      </p>
+
+      <p class="hero__lead" [appReveal]="140">
+        {{ profile.experience }} working across the stack on an ophthalmology EHR/EMR product and patient engagement
+        apps — REST APIs in ASP.NET Core and C#, integrated with responsive Angular &amp; AngularJS front ends.
+      </p>
+
+      <ul class="hero__stack" [appReveal]="180" aria-label="Core technologies">
+        @for (t of stack; track t) {
+          <li>{{ t }}</li>
+        }
+      </ul>
+
+      <div class="hero__actions" [appReveal]="220">
+        <a class="btn btn--primary" routerLink="/" fragment="projects">
+          View projects <app-icon name="arrow-right" />
+        </a>
+        @if (profile.resumeUrl; as resume) {
+          <a class="btn btn--glass" [href]="resume" download="Naidu_Tamarana_Resume.pdf" type="application/pdf">
+            <app-icon name="download" [size]="16" /> Download resume
+          </a>
+        }
+        <a class="btn btn--glass" [href]="'mailto:' + profile.email">
+          <app-icon name="mail" [size]="16" /> Email me
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-avatar">
+      <div class="hero-avatar__ring">
+        <div class="hero-avatar__img">
+          @if (!photoFailed()) {
+            <img [src]="profile.photo" [alt]="'Photo of ' + profile.name" width="1159" height="1357"
+                 fetchpriority="high" (error)="photoFailed.set(true)" />
+          } @else {
+            <span class="hero-avatar__initials" aria-hidden="true">{{ profile.initials }}</span>
+          }
+        </div>
+      </div>
+      <span class="hero-avatar__badge hero-avatar__badge--left">
+        <app-icon name="code" [size]="15" /> Angular · AngularJS
+      </span>
+      <span class="hero-avatar__badge hero-avatar__badge--right">
+        <app-icon name="server" [size]="15" /> ASP.NET Core API
+      </span>
+    </div>
+
+    <dl class="hero-strip" [appReveal]="260">
+      @for (s of stats; track s.label) {
+        <div class="hero-strip__item">
+          <dt>{{ s.label }}</dt>
+          <dd [appCountUp]="s.value">{{ s.value }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>

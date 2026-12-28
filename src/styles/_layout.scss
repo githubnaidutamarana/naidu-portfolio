@@ -1,0 +1,273 @@
+@use 'mq' as *;
+
+/* ---------- Navbar ---------- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--nav-h);
+  border-bottom: 1px solid transparent;
+  background: rgba(241, 246, 247, 0.78);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  color: var(--ink);
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.nav--scrolled,
+.nav--open {
+  border-bottom-color: var(--line);
+  background: rgba(241, 246, 247, 0.95);
+  box-shadow: 0 4px 20px -12px rgba(15, 23, 42, 0.18);
+}
+
+/* Reading progress along the bottom edge of the navbar */
+.nav__progress {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--accent-gradient);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-gradient);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+
+  small {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+.nav__links {
+  display: none;
+
+  @include up(lg) {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+}
+
+.nav__link {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font-size: 14.5px;
+  font-weight: 500;
+  transition: color 0.2s, background 0.2s;
+
+  /* Underline that grows from the center on hover and for the section in view */
+  &::after {
+    content: '';
+    position: absolute;
+    right: 12px;
+    bottom: 3px;
+    left: 12px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent-gradient);
+    transform: scaleX(0);
+    transition: transform 0.3s var(--ease);
+  }
+
+  &:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+
+  &:hover::after,
+  &.is-active::after {
+    transform: scaleX(1);
+  }
+
+  &.is-active {
+    color: var(--accent);
+  }
+}
+
+.nav__cta {
+  margin-left: 10px;
+}
+
+.nav__toggle {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+
+  @include up(lg) {
+    display: none;
+  }
+}
+
+@include down(lg) {
+  .nav--open .nav__links {
+    position: fixed;
+    top: var(--nav-h);
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
+    padding: 12px 20px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    animation: drop-in 0.25s var(--ease);
+  }
+
+  .nav--open .nav__link {
+    padding: 13px 12px;
+    font-size: 16px;
+
+    &::after {
+      right: auto;
+      width: 24px;
+    }
+  }
+
+  .nav--open .nav__cta {
+    height: 46px;
+    margin: 10px 0 0;
+  }
+}
+
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding-block: 80px;
+
+  @include up(md) {
+    padding-block: 110px;
+  }
+}
+
+.section--tint {
+  background: var(--bg-alt);
+}
+
+/* Accent band (contact) — light indigo wash */
+.section--dark {
+  background:
+    radial-gradient(900px 420px at 90% 0%, rgba(20, 184, 166, 0.12), transparent 60%),
+    radial-gradient(700px 380px at 0% 100%, rgba(16, 185, 129, 0.1), transparent 60%),
+    var(--wash);
+  color: var(--ink);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding-block: 24px;
+}
+
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+/* ---------- Floating back-to-top button (shows after the first screen) ---------- */
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  translate: 0 16px;
+  transition: opacity 0.3s var(--ease), translate 0.3s var(--ease), border-color 0.2s, color 0.2s;
+
+  &.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    translate: 0 0;
+  }
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  @include up(md) {
+    right: 28px;
+    bottom: 28px;
+  }
+}
